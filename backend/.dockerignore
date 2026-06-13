@@ -1,0 +1,11 @@
+.venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.pytest-tmp
+tests
+data
+*.log
+.env
+.env.*
+!.env.example

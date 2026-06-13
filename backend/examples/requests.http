@@ -1,0 +1,55 @@
+@baseUrl = http://127.0.0.1:8000
+
+### Health
+GET {{baseUrl}}/health
+
+### Upload the sample business document
+POST {{baseUrl}}/upload-document
+Content-Type: multipart/form-data; boundary=Boundary
+
+--Boundary
+Content-Disposition: form-data; name="file"; filename="acme_agency_profile.txt"
+Content-Type: text/plain
+
+ACME Growth Agency provides CRM setup and pipeline automation.
+--Boundary--
+
+### Ask the document knowledge base
+POST {{baseUrl}}/chat
+Content-Type: application/json
+
+{
+  "message": "What services does ACME offer and what does it exclude?",
+  "top_k": 5
+}
+
+### Qualify a lead
+POST {{baseUrl}}/qualify-lead
+Content-Type: application/json
+
+{
+  "contact_name": "Maya Chen",
+  "email": "maya@example.com",
+  "company_name": "Northstar Consulting",
+  "business_type": "B2B consulting",
+  "need": "We need CRM setup and automated follow-up for inbound leads.",
+  "budget": "$12,000",
+  "timeline": "Start within 30 days",
+  "decision_authority": "Maya is the founder and final decision maker."
+}
+
+### Generate a proposal
+POST {{baseUrl}}/generate-proposal
+Content-Type: application/json
+
+{
+  "client_name": "Maya Chen",
+  "company_name": "Northstar Consulting",
+  "project_summary": "Implement a CRM and automated lead follow-up workflow.",
+  "objectives": ["Improve response speed", "Create pipeline visibility"],
+  "deliverables": ["CRM configuration", "Email automation", "Team training"],
+  "budget": "$12,000",
+  "timeline": "6 weeks",
+  "tone": "professional"
+}
+
