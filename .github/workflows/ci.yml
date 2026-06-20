@@ -17,7 +17,7 @@ jobs:
       OPENAI_API_KEY: test-key
       ENVIRONMENT: test
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -37,7 +37,7 @@ jobs:
       AUTH_REQUIRED: "false"
       NEXT_PUBLIC_API_BASE_URL: /api/backend
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
